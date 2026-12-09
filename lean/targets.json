@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145657-B3D6-AndresRezanDeficitEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For nonnegative integers \\(n,m\\), let \\(C(n,m)\\) be the number of isomorphism classes of simple graphs on \\(n\\) vertices with \\(m\\) edges that admit a strictly matched involution. A graph automorphism \\(\\sigma\\) is strictly matched if \\(\\sigma^2=\\mathrm{id}\\), every vertex moved by \\(\\sigma\\) is adjacent to its image, and the fixed vertices induce a clique.\n\nDetermine \\(C(n,m)\\) for every pair satisfying \\(m+8=\\binom{n}{2}\\). The claimed values for \\(n=5,\\ldots,15\\), in order, are\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78.\n\\]\nThe claimed value is \\(79\\) for every \\(n\\ge 16\\).",
+          "title": "Counting graphs admitting a strictly matched involution at edge deficit eight (Andres–Režan, Problem 8.1)",
+          "value": "The exact count extends the seven tabulated cases at this deficit and shows that the sequence stabilizes at 79 starting at order 16."
+        },
+        "zh": {
+          "statement": "对非负整数 \\(n,m\\)，记 \\(C(n,m)\\) 为有 \\(n\\) 个顶点、\\(m\\) 条边且允许严格匹配对合的简单图的同构类个数。若图自同构 \\(\\sigma\\) 满足 \\(\\sigma^2=\\mathrm{id}\\)，每个被 \\(\\sigma\\) 移动的顶点都与其像相邻，且不动点诱导一个团，则称 \\(\\sigma\\) 为严格匹配对合。\n\n对所有满足 \\(m+8=\\binom{n}{2}\\) 的数对求 \\(C(n,m)\\)。待证的精确取值为 \\(n=5,\\ldots,15\\) 时依次等于\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78,\n\\]\n且对每个 \\(n\\ge 16\\) 都等于 \\(79\\)。",
+          "title": "边亏损为 8 时允许严格匹配对合的图的计数（Andres–Režan，问题 8.1）",
+          "value": "精确计数将表中这一边亏损下的七个值推广到所有允许的阶数，并确定计数从 16 阶起恒为 79。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephan Dominique Andres",
+          "Igor Režan"
+        ],
+        "locator": "arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to m + 8 = binom(n, 2). Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).",
+        "path": "README.md",
+        "prior_credit": "Andres and Režan give the seven counts at edge deficit eight through order 11 in Table 2. The TrureTuring contributors prove the count for every admissible order in AndresRezan.ConnectedCensus.paper_deficit_eight.",
+        "revision": "0ee62222fe2609b38ca6dbe41019e82a1490a2f8",
+        "sha256": "7f171bb30ec3c99c66e76ad08c79e68bb423c9e367c94fe5dda57d88287eb34b"
+      },
+      "state": "preparing",
+      "target_digest": "dd61c049b80de8f8fc8331e3404ae59a2c3245e25d2dcb4fa05da7d6b9254ba1"
+    }
+  }
 }
