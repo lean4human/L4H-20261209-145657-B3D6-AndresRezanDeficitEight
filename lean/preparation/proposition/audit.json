@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A fixed-point set of size zero or one meets the clique condition. The identity is an involution in the paper’s sense and is strictly matched on complete graphs.",
+      "clause": "strictly-matched-involution",
+      "conclusion": "The conjunction of involutivity, adjacency along moved pairs and the fixed-point clique characterizes precisely the witnesses accepted by the paper.",
+      "definitions": "G ≃g G is an adjacency-preserving graph automorphism. Function.Involutive enforces σ(σ(v)) = v, and IsClique on the fixed-point set enforces pairwise adjacency there.",
+      "dependencies": "The correspondence uses Mathlib graph automorphisms, Function.Involutive, adjacency and the simple graph clique predicate.",
+      "hypotheses": "The carrier graph is simple. The antecedent σ v ≠ v is exactly the hypothesis for imposing adjacency of v and its image, while fixed vertices are tested by the clique condition.",
+      "nonvacuity": "On two disjoint edges and an isolated vertex, swapping the endpoints of each edge is an involution with a singleton fixed-point clique.",
+      "quantifiers": "An eligible graph admits at least one automorphism σ. Involutivity and the moved-vertex implication are required at every vertex, and the clique condition compares distinct fixed vertices.",
+      "scope_and_credit": "The definition appears in §1 on page 1 of arXiv:2611.06703v1, which credits Andres et al. (2019) for introducing the graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The carrier permits isolated vertices and disconnected graphs. For the smallest admissible pair (5,2), the two-disjoint-edge example is included.",
+      "clause": "finite-simple-graph-carrier",
+      "conclusion": "Every graph contributing to the paper’s count can be relabeled as a representative of the subtype, and every element of the subtype contributes such a graph.",
+      "definitions": "Fin n supplies exactly n vertices. The edge set of a simple graph consists of unordered pairs of distinct adjacent vertices, counted by Nat.card.",
+      "dependencies": "The carrier uses the finite standard label set Fin n, Mathlib SimpleGraph and its edgeSet, and the preceding strict-matching predicate.",
+      "hypotheses": "Both conditions are required of each representative. It has exactly m edges and satisfies the strictly matched involution predicate.",
+      "nonvacuity": "The five-vertex witness extends to higher orders by adjoining universal vertices fixed by the involution, maintaining the edge deficit and witness conditions.",
+      "quantifiers": "For each natural n and m, the subtype ranges over every simple graph on Fin n and retains those with the prescribed edge count and an existential witness.",
+      "scope_and_credit": "The specification of C(n,m) is on page 2, together with the simple finite graph conventions of §2.1 on the same page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ordinary graph isomorphism compares disconnected graphs as whole graphs and preserves their isolated vertices along with their other components.",
+      "clause": "ordinary-isomorphism-classes",
+      "conclusion": "The quotient counts one class per ordinary graph isomorphism type, including when a graph has several labels or several witnessing automorphisms.",
+      "definitions": "The setoid relation forgets the proof fields and asks for a graph isomorphism. The quotient in the target identifies the corresponding classes.",
+      "dependencies": "The setoid uses graph-isomorphism reflexivity, symmetry and transitivity. Nat.card of its finite quotient is the intended number of classes.",
+      "hypotheses": "Both members of the setoid already satisfy the carrier conditions, and the isomorphism only preserves the adjacency structure of their underlying graphs.",
+      "nonvacuity": "The finite set of simple graphs on Fin n has a finite eligible subtype and a finite quotient. At order 5 the explicit eligible graph yields a quotient class.",
+      "quantifiers": "For any two eligible labeled representatives, their classes coincide exactly when there exists an ordinary graph isomorphism between their underlying graphs.",
+      "scope_and_credit": "Section 1, page 2 specifies up-to-isomorphism counting. Appendix A.1, page 21 explains deduplication after combining graphs from all numbers of matching edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Binomial(n,2) is at most six through order 4, and it is ten at order 5. The first allowed order is therefore 5, with exactly two present edges.",
+      "clause": "admissible-deficit-eight-parameters",
+      "conclusion": "The left-hand side at each admissible order is exactly C(n, binomial(n,2) - 8), the paper’s count specialized to the frozen edge deficit.",
+      "definitions": "The binomial coefficient n.choose 2 is the number of pairs of distinct vertices. Subtracting eight gives the imposed number of present edges.",
+      "dependencies": "The equivalence follows from elementary natural number arithmetic and the complete graph edge count, and uses the earlier graph subtype and quotient.",
+      "hypotheses": "The guard 8 ≤ n.choose 2 guarantees ordinary exact subtraction in the naturals and is equivalent to the existence of m with m + 8 = n.choose 2.",
+      "nonvacuity": "The pair (5,2) meets the guard and the consistent deficit equation. The guard then holds at every larger order by monotonicity of the binomial coefficient.",
+      "quantifiers": "There is a universal quantifier over natural n. For each admissible n the unique natural m is determined by the deficit equation, so substitution covers every admissible pair.",
+      "scope_and_credit": "Problem 8.1, §8 page 20, asks for further parameters. The TrureTuring archive specifies eight missing edges as the range registered here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 5 selects index 0 and value 1. Order 11 selects 67, order 12 selects 73 and order 15 selects index 10 and value 78. All eleven indices are in range.",
+      "clause": "counts-at-orders-five-through-fifteen",
+      "conclusion": "The equality prescribes the counts 1, 5, 14, 28, 45, 58, 67, 73, 76, 77 and 78 in order, with cardinality on the left and the evaluated entry on the right.",
+      "definitions": "For n ≤ 15, min n 16 equals n. List lookup is zero-based, so the first eleven successive entries encode the eleven prescribed counts.",
+      "dependencies": "The finite branch uses the quotient cardinality, the ordered list and in-range lookup. The fixed TrureTuring theorem is the recorded proof of the entire formula.",
+      "hypotheses": "Every order in this interval has 8 ≤ n.choose 2, and each count is for the graph classes at its own forced edge parameter n.choose 2 - 8.",
+      "nonvacuity": "All eleven orders occur under the guard, and Table 2 already supplies positive counts at the first seven. For each later order a universal-vertex extension gives an eligible graph.",
+      "quantifiers": "Each natural n from 5 to 15 inclusive is admitted by the same universal statement. The index n - 5 selects its individual value.",
+      "scope_and_credit": "Andres and Režan give the seven entries through order 11 in Table 2, page 9. The pinned TrureTuring declaration gives the next four as part of the full deficit-eight result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 15 gives 78 at index 10, while order 16 gives 79 at index 11. The index stays at 11 for all larger orders, so the lookup default is never used.",
+      "clause": "constant-count-from-order-sixteen",
+      "conclusion": "The target asserts that the count equals 79 starting at order 16 and at every greater order, giving the exact value throughout the infinite branch.",
+      "definitions": "At these orders min n 16 is 16, and subtracting five yields index 11, the final entry of the twelve-element list.",
+      "dependencies": "The target uses min and a finite list to encode the constant value. Its separate positive proof is registered at the fixed TrureTuring revision.",
+      "hypotheses": "The guard 8 ≤ n.choose 2 holds automatically for n ≥ 16. Each order retains its own edge count n.choose 2 - 8.",
+      "nonvacuity": "For example n = 16 is admitted with m = 112, and the admissible graph family exists at every higher order by adjoining universal fixed vertices.",
+      "quantifiers": "For every natural n at least 16, the same universal quantifier applies. There is no upper bound on the order.",
+      "scope_and_credit": "The constant value from order 16 is part of the pinned TrureTuring theorem and applies to the archive’s restriction of arXiv:2611.06703v1, Problem 8.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab53506940ac308c6516d1b9d1df60d512901c36e18df3bf27be21d1cfa60733",
+  "repository": "lean4human/L4H-20261209-145657-B3D6-AndresRezanDeficitEight",
+  "reviewer_operation": "site-review-WB5MyfKub04I4LH2J_nvTtZKSWxdPfYHoAtoDndR9RM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen statement and definitions with §§1–2, Table 2 and Problem 8.1 of arXiv:2611.06703v1. The six clauses cover strict matching, all eligible finite simple graphs, ordinary isomorphism, the natural parameter restriction, the eleven individual values and the value at every larger order. The order guard and the finite list cover every admissible pair, and the archived theorem supplies the full positive equality for that scope.",
+  "source_digest": "7f171bb30ec3c99c66e76ad08c79e68bb423c9e367c94fe5dda57d88287eb34b",
+  "target_id": "proposition"
+}

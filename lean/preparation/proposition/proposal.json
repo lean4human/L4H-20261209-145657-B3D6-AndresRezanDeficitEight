@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graph automorphism \\(\\sigma\\) is strictly matched if \\(\\sigma^2=\\mathrm{id}\\), every vertex moved by \\(\\sigma\\) is adjacent to its image, and the fixed vertices induce a clique.",
+      "id": "strictly-matched-involution",
+      "lean_fragment": "∃ σ : G ≃g G, Function.Involutive σ ∧\n    (∀ v, σ v ≠ v → G.Adj v (σ v)) ∧ G.IsClique {v | σ v = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers \\(n,m\\), let \\(C(n,m)\\) be the number of isomorphism classes of simple graphs on \\(n\\) vertices with \\(m\\) edges that admit a strictly matched involution.",
+      "id": "finite-simple-graph-carrier",
+      "lean_fragment": "{G : SimpleGraph (Fin n) // Nat.card G.edgeSet = m ∧\n    AndresRezanDeficitEight.AdmitsStrictlyMatched G}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Graphs may be disconnected. A class is counted once under ordinary graph isomorphism, regardless of the choice or number of strictly matched involutions.",
+      "id": "ordinary-isomorphism-classes",
+      "lean_fragment": "r G H := Nonempty (G.val ≃g H.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edge condition is equivalent to \\(n\\ge 5\\) and \\(m=\\binom{n}{2}-8\\).",
+      "id": "admissible-deficit-eight-parameters",
+      "lean_fragment": "∀ n : ℕ, 8 ≤ n.choose 2 →\n    Nat.card (Quotient (AndresRezanDeficitEight.isoSetoid n (n.choose 2 - 8))) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claimed values for \\(n=5,\\ldots,15\\), in order, are\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78.\n\\]",
+      "id": "counts-at-orders-five-through-fifteen",
+      "lean_fragment": "[1, 5, 14, 28, 45, 58, 67, 73, 76, 77, 78, 79][min n 16 - 5]?.getD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claimed value is \\(79\\) for every \\(n\\ge 16\\).",
+      "id": "constant-count-from-order-sixteen",
+      "lean_fragment": "[1, 5, 14, 28, 45, 58, 67, 73, 76, 77, 78, 79][min n 16 - 5]?.getD 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ee62222fe2609b38ca6dbe41019e82a1490a2f8",
+  "reading": {
+    "en": {
+      "contribution": "At eight missing edges, the proposition fixes the exact counts at all admissible orders. It extends the seven Table 2 entries by four values at orders 12 through 15 and proves a constant count of 79 from order 16 onward.",
+      "credit": "Stephan Dominique Andres and Igor Režan posed Problem 8.1 and reported the Table 2 counts in arXiv:2611.06703v1. The TrureTuring archive selects the deficit-eight case, and the pinned declaration AndresRezan.ConnectedCensus.paper_deficit_eight gives the full count in that case.",
+      "motivation": "The graph class arose from the orthogonal colouring game. Problem 8.1 asks for further exact counts of ordinary graph isomorphism classes, and Table 2 provides seven test cases at deficit eight.",
+      "statement": "For nonnegative integers \\(n,m\\), let \\(C(n,m)\\) be the number of isomorphism classes of simple graphs on \\(n\\) vertices with \\(m\\) edges that admit a strictly matched involution. A graph automorphism \\(\\sigma\\) is strictly matched if \\(\\sigma^2=\\mathrm{id}\\), every vertex moved by \\(\\sigma\\) is adjacent to its image, and the fixed vertices induce a clique.\n\nDetermine \\(C(n,m)\\) for every pair satisfying \\(m+8=\\binom{n}{2}\\). The claimed values for \\(n=5,\\ldots,15\\), in order, are\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78.\n\\]\nThe claimed value is \\(79\\) for every \\(n\\ge 16\\).",
+      "title": "Counting graphs admitting a strictly matched involution at edge deficit eight (Andres–Režan, Problem 8.1)"
+    },
+    "zh": {
+      "contribution": "命题给出少八条边时每个允许阶数的精确计数。它补齐了表 2 之后 12 至 15 阶的四项，并确定从 16 阶起计数恒为 79。",
+      "credit": "Stephan Dominique Andres 与 Igor Režan 在 arXiv:2611.06703v1 提出问题 8.1，并在表 2 给出已有计数。TrureTuring 档案选定边亏损为 8 的范围，固定声明 AndresRezan.ConnectedCensus.paper_deficit_eight 给出该范围的完整计数。",
+      "motivation": "这类图来自正交着色博弈。论文问题 8.1 要求确定更多通常图同构类的精确计数，表 2 给出了边亏损为 8 时的七个已知值。",
+      "statement": "对非负整数 \\(n,m\\)，记 \\(C(n,m)\\) 为有 \\(n\\) 个顶点、\\(m\\) 条边且允许严格匹配对合的简单图的同构类个数。若图自同构 \\(\\sigma\\) 满足 \\(\\sigma^2=\\mathrm{id}\\)，每个被 \\(\\sigma\\) 移动的顶点都与其像相邻，且不动点诱导一个团，则称 \\(\\sigma\\) 为严格匹配对合。\n\n对所有满足 \\(m+8=\\binom{n}{2}\\) 的数对求 \\(C(n,m)\\)。待证的精确取值为 \\(n=5,\\ldots,15\\) 时依次等于\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78,\n\\]\n且对每个 \\(n\\ge 16\\) 都等于 \\(79\\)。",
+      "title": "边亏损为 8 时允许严格匹配对合的图的计数（Andres–Režan，问题 8.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145657-B3D6-AndresRezanDeficitEight",
+  "review_scope": {
+    "boundary_cases": "There are no admissible parameters below order 5 because binomial(4,2) = 6. Order 5 gives m = 2. The list index is always between 0 and 11 inclusive, reaches 10 at n = 15 and is 11 for every n ≥ 16.",
+    "correspondence": {
+      "conclusion": "The target equates the quotient cardinality to the stated eleven consecutive values at orders 5 through 15 and to 79 at order 16 and every larger order.",
+      "correspondence": "Relabel each n-vertex graph on Fin n. The carrier retains exactly the required graphs, the setoid identifies graphs exactly up to ordinary graph isomorphism, and the finite quotient cardinal is C(n,m).",
+      "definitions": "Section 1 defines an involutive automorphism with moved vertices adjacent to their images and a clique of fixed points. The target uses that existential predicate on simple graphs and ordinary isomorphism for the quotient.",
+      "hypotheses": "The source counts finite simple graphs of a prescribed order and edge count. The frozen restriction m + 8 = binomial(n,2) is expressed by 8 ≤ n.choose 2 and substitution of the unique m = n.choose 2 - 8.",
+      "reviewer": "site-review-WB5MyfKub04I4LH2J_nvTtZKSWxdPfYHoAtoDndR9RM",
+      "scope": "The audit covers the archive’s edge-deficit-eight case of Problem 8.1. The paper supplies the definitions and the seven values at orders 5 through 11, and the fixed TrureTuring result supplies the full formula for all admissible orders.",
+      "source_statement": "Problem 8.1 on page 20 asks for C(n,m) at further parameters. The frozen manuscript specializes to m + 8 = binomial(n,2) and states the complete proposed answer in that range."
+    },
+    "dependencies": "The frozen target imports Mathlib for simple graphs, graph isomorphisms, natural binomial coefficients and quotient cardinalities. Its statement contains no dependency on the separate pinned TrureTuring proof.",
+    "domains": "Both parameters are nonnegative integers. Fin n represents arbitrary n-element vertex sets by relabeling, and the graph relation is symmetric and irreflexive. Disconnected finite simple graphs are included.",
+    "nonvacuity": "At n = 5, two disjoint edges and an isolated vertex give an admissible graph by swapping both pairs of endpoints. At each larger order, adding mutually adjacent universal fixed vertices preserves the eight missing edges and the strictly matched involution.",
+    "preparer": "site-publication-0ee62222fe2609b38ca6dbe41019e82a1490a2f8",
+    "reviewer": "site-review-WB5MyfKub04I4LH2J_nvTtZKSWxdPfYHoAtoDndR9RM",
+    "source_sha256": "7f171bb30ec3c99c66e76ad08c79e68bb423c9e367c94fe5dda57d88287eb34b",
+    "target_digest": "dd61c049b80de8f8fc8331e3404ae59a2c3245e25d2dcb4fa05da7d6b9254ba1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan Dominique Andres",
+      "Igor Režan"
+    ],
+    "locator": "arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to m + 8 = binom(n, 2). Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).",
+    "path": "README.md",
+    "prior_credit": "Andres and Režan give the seven counts at edge deficit eight through order 11 in Table 2. The TrureTuring contributors prove the count for every admissible order in AndresRezan.ConnectedCensus.paper_deficit_eight.",
+    "revision": "0ee62222fe2609b38ca6dbe41019e82a1490a2f8",
+    "sha256": "7f171bb30ec3c99c66e76ad08c79e68bb423c9e367c94fe5dda57d88287eb34b"
+  },
+  "source_digest": "7f171bb30ec3c99c66e76ad08c79e68bb423c9e367c94fe5dda57d88287eb34b",
+  "sources": {
+    "README.md": {
+      "sha256": "7f171bb30ec3c99c66e76ad08c79e68bb423c9e367c94fe5dda57d88287eb34b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\n/-- A self-inverse automorphism matches each moved vertex to a neighbor\nand has a clique as its fixed-point set. -/\ndef AndresRezanDeficitEight.AdmitsStrictlyMatched {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ σ : G ≃g G, Function.Involutive σ ∧\n    (∀ v, σ v ≠ v → G.Adj v (σ v)) ∧ G.IsClique {v | σ v = v}\n\n/-- Labeled representatives of the graphs counted by the paper. -/\ndef AndresRezanDeficitEight.Graphs (n m : ℕ) :=\n  {G : SimpleGraph (Fin n) // Nat.card G.edgeSet = m ∧\n    AndresRezanDeficitEight.AdmitsStrictlyMatched G}\n\n/-- The equivalence relation on representatives is ordinary graph isomorphism. -/\ndef AndresRezanDeficitEight.isoSetoid (n m : ℕ) :\n    Setoid (AndresRezanDeficitEight.Graphs n m) where\n  r G H := Nonempty (G.val ≃g H.val)\n  iseqv := ⟨fun G => ⟨SimpleGraph.Iso.refl G.val⟩,\n    fun ⟨f⟩ => ⟨f.symm⟩, fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩\n\n/-- Andres–Režan, Problem 8.1 with eight edges missing from the complete graph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 8 ≤ n.choose 2 →\n    Nat.card (Quotient (AndresRezanDeficitEight.isoSetoid n (n.choose 2 - 8))) =\n      [1, 5, 14, 28, 45, 58, 67, 73, 76, 77, 78, 79][min n 16 - 5]?.getD 0\n",
+    "state": "preparing",
+    "target_digest": "dd61c049b80de8f8fc8331e3404ae59a2c3245e25d2dcb4fa05da7d6b9254ba1"
+  },
+  "target_id": "proposition"
+}
