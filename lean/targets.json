@@ -32,11 +32,11 @@
         "locator": "arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to m + 8 = binom(n, 2). Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).",
         "path": "README.md",
         "prior_credit": "Andres and Režan give the seven counts at edge deficit eight through order 11 in Table 2. The TrureTuring contributors prove the count for every admissible order in AndresRezan.ConnectedCensus.paper_deficit_eight.",
-        "revision": "0ee62222fe2609b38ca6dbe41019e82a1490a2f8",
-        "sha256": "7f171bb30ec3c99c66e76ad08c79e68bb423c9e367c94fe5dda57d88287eb34b"
+        "revision": "2fd4c5a89e8f1aecfa47c0fe9ddb200e61eea771",
+        "sha256": "2fcda3977508bbe39529e6af64e1a0411acba0f579f3850e48ecf7c7718073c7"
       },
       "state": "preparing",
-      "target_digest": "dd61c049b80de8f8fc8331e3404ae59a2c3245e25d2dcb4fa05da7d6b9254ba1"
+      "target_digest": "69acdc039b794a82077ee7b0efbabdf154e2e83dba03bea95d2275c970700ceb"
     }
   }
 }
