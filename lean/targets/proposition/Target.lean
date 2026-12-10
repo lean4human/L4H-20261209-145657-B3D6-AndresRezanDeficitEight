@@ -17,7 +17,7 @@ def AndresRezanDeficitEight.Graphs (n m : ℕ) :=
 def AndresRezanDeficitEight.isoSetoid (n m : ℕ) :
     Setoid (AndresRezanDeficitEight.Graphs n m) where
   r G H := Nonempty (G.val ≃g H.val)
-  iseqv := ⟨fun G => ⟨SimpleGraph.Iso.refl G.val⟩,
+  iseqv := ⟨fun G => ⟨SimpleGraph.Iso.refl⟩,
     fun ⟨f⟩ => ⟨f.symm⟩, fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩
 
 /-- Andres–Režan, Problem 8.1 with eight edges missing from the complete graph. -/
