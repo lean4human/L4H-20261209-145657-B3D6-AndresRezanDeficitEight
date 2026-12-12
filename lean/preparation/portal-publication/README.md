@@ -20,7 +20,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Stephan Dominique Andres and Igor Režan, Counting Graphs Admitting a Strictly Matched Involution, arXiv:2611.06703v1 (2026). Problem 8.1 (p. 20), restricted to edge deficit eight. Section 1 (pp. 1–2) defines strict matching and C(n,m), and Table 2 (p. 9) gives the counts through order 11.
+    Stephan Dominique Andres and Igor Režan, Counting Graphs Admitting a Strictly Matched Involution, arXiv:2611.06703v1 (2026). Problem 8.1 (p. 20), restricted to edge deficit eight. Section 1 (pp. 1–2) defines strict matching and the graph count by vertex and edge number, and Table 2 (p. 9) gives the counts through order 11.
 
 ## Definitions and assumptions
 
@@ -30,11 +30,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Stephan Dominique Andres, Igor Režan
 
-Location: arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to m + 8 = binom(n, 2). Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).
+Location: arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to graphs with eight fewer edges than a complete graph of the same order. Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).
 
-Andres and Režan give the seven counts at edge deficit eight through order 11 in Table 2. The TrureTuring contributors prove the count for every admissible order in AndresRezan.ConnectedCensus.paper_deficit_eight.
+Andres and Režan give the seven counts at edge deficit eight through order eleven in Table Two. The Trureturing contributors prove the exact count at every admissible order in the linked formal theorem.
 
-Previous manuscript commit: `0ee62222fe2609b38ca6dbe41019e82a1490a2f8`
+Previous manuscript commit: `2fd4c5a89e8f1aecfa47c0fe9ddb200e61eea771`
 
 ## 中文题面
 
@@ -45,3 +45,7 @@ Previous manuscript commit: `0ee62222fe2609b38ca6dbe41019e82a1490a2f8`
 1,\ 5,\ 14,\ 28,\ 45,\ 58,\ 67,\ 73,\ 76,\ 77,\ 78,
 \]
 且对每个 \(n\ge 16\) 都等于 \(79\)。
+
+## 中文来源说明
+
+Stephan Dominique Andres and Igor Režan, Counting Graphs Admitting a Strictly Matched Involution, arXiv:2611.06703v1 (2026). 问题 8.1（第 20 页）的边亏损为 8 的情形。第 1 节（第 1–2 页）定义严格匹配对合及按顶点数和边数的图计数，表 2（第 9 页）给出至 11 阶的计数。
