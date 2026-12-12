@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graph automorphism \\(\\sigma\\) is strictly matched if \\(\\sigma^2=\\mathrm{id}\\), every vertex moved by \\(\\sigma\\) is adjacent to its image, and the fixed vertices induce a clique.",
+      "id": "strict-matching",
+      "lean_fragment": "def AndresRezanDeficitEight.AdmitsStrictlyMatched {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ σ : G ≃g G, Function.Involutive σ ∧\n    (∀ v, σ v ≠ v → G.Adj v (σ v)) ∧ G.IsClique {v | σ v = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers \\(n,m\\), let \\(C(n,m)\\) be the number of isomorphism classes of simple graphs on \\(n\\) vertices with \\(m\\) edges that admit a strictly matched involution.",
+      "id": "counted-graphs",
+      "lean_fragment": "def AndresRezanDeficitEight.Graphs (n m : ℕ) :=\n  {G : SimpleGraph (Fin n) // Nat.card G.edgeSet = m ∧\n    AndresRezanDeficitEight.AdmitsStrictlyMatched G}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Graphs may be disconnected. A class is counted once under ordinary graph isomorphism, regardless of the choice or number of strictly matched involutions.",
+      "id": "ordinary-isomorphism",
+      "lean_fragment": "def AndresRezanDeficitEight.isoSetoid (n m : ℕ) :\n    Setoid (AndresRezanDeficitEight.Graphs n m) where\n  r G H := Nonempty (G.val ≃g H.val)\n  iseqv := ⟨fun G => ⟨SimpleGraph.Iso.refl⟩,\n    fun ⟨f⟩ => ⟨f.symm⟩, fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edge condition is equivalent to \\(n\\ge 5\\) and \\(m=\\binom{n}{2}-8\\).",
+      "id": "edge-deficit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 8 ≤ n.choose 2 →\n    Nat.card (Quotient (AndresRezanDeficitEight.isoSetoid n (n.choose 2 - 8))) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine \\(C(n,m)\\) for every pair satisfying \\(m+8=\\binom{n}{2}\\). The claimed values for \\(n=5,\\ldots,15\\), in order, are\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78.\n\\]",
+      "id": "finite-counts",
+      "lean_fragment": "    Nat.card (Quotient (AndresRezanDeficitEight.isoSetoid n (n.choose 2 - 8))) =\n      [1, 5, 14, 28, 45, 58, 67, 73, 76, 77, 78, 79][min n 16 - 5]?.getD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claimed value is \\(79\\) for every \\(n\\ge 16\\).",
+      "id": "eventual-count",
+      "lean_fragment": "[1, 5, 14, 28, 45, 58, 67, 73, 76, 77, 78, 79][min n 16 - 5]?.getD 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b118ae2b9fa211ed03551f7b40475c91e90ed4f6",
+  "reading": {
+    "en": {
+      "contribution": "The registered case gives an exact count for every admissible order at edge deficit eight. It extends the table by four finite counts and establishes that the count is seventy-nine from order sixteen onward.",
+      "credit": "Stephan Dominique Andres and Igor Režan posed the original counting question and tabulated the seven values through order eleven at this deficit. The Trureturing contributors proved the exact counts for all admissible orders in the cited formal theorem.",
+      "motivation": "Andres and Režan ask for more exact counts by vertex and edge number. At eight missing edges their table reaches order eleven, which leaves further finite values and the count at all larger orders to determine.",
+      "statement": "For nonnegative integers \\(n,m\\), let \\(C(n,m)\\) be the number of isomorphism classes of simple graphs on \\(n\\) vertices with \\(m\\) edges that admit a strictly matched involution. A graph automorphism \\(\\sigma\\) is strictly matched if \\(\\sigma^2=\\mathrm{id}\\), every vertex moved by \\(\\sigma\\) is adjacent to its image, and the fixed vertices induce a clique.\n\nDetermine \\(C(n,m)\\) for every pair satisfying \\(m+8=\\binom{n}{2}\\). The claimed values for \\(n=5,\\ldots,15\\), in order, are\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78.\n\\]\nThe claimed value is \\(79\\) for every \\(n\\ge 16\\).",
+      "title": "Counting graphs admitting a strictly matched involution at edge deficit eight (Andres–Režan, Problem 8.1)"
+    },
+    "zh": {
+      "contribution": "登记命题给出边亏损为八时所有允许阶数的精确计数，在论文表格的基础上新增四个有限阶数的取值，并确定从十六阶起恒为七十九。",
+      "credit": "Stephan Dominique Andres 与 Igor Režan提出原始计数问题，并列出这一边亏损下截至十一阶的七个值。所引固定形式定理中所有允许阶数的精确计数由 Trureturing 贡献者证明。",
+      "motivation": "Andres 与 Režan询问更多顶点数和边数所对应的精确计数。边亏损为八时，论文表中只列到十一阶，余下阶数的计数可以作为该提问的一族数对来求解。",
+      "statement": "对非负整数 \\(n,m\\)，记 \\(C(n,m)\\) 为有 \\(n\\) 个顶点、\\(m\\) 条边且允许严格匹配对合的简单图的同构类个数。若图自同构 \\(\\sigma\\) 满足 \\(\\sigma^2=\\mathrm{id}\\)，每个被 \\(\\sigma\\) 移动的顶点都与其像相邻，且不动点诱导一个团，则称 \\(\\sigma\\) 为严格匹配对合。\n\n对所有满足 \\(m+8=\\binom{n}{2}\\) 的数对求 \\(C(n,m)\\)。待证的精确取值为 \\(n=5,\\ldots,15\\) 时依次等于\n\\[\n1,\\ 5,\\ 14,\\ 28,\\ 45,\\ 58,\\ 67,\\ 73,\\ 76,\\ 77,\\ 78,\n\\]\n且对每个 \\(n\\ge 16\\) 都等于 \\(79\\)。",
+      "title": "边亏损为 8 时允许严格匹配对合的图的计数（Andres–Režan，问题 8.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145657-B3D6-AndresRezanDeficitEight",
+  "review_scope": {
+    "boundary_cases": "An order of at most four leaves fewer than eight edges in a complete graph. Order five is the first allowed order and uses list index zero. Order fifteen uses index ten and all orders at least sixteen use index eleven.",
+    "correspondence": {
+      "conclusion": "The ordinary graph-isomorphism quotient has the eleven listed cardinalities at orders five through fifteen and has cardinality seventy-nine at every order at least sixteen.",
+      "correspondence": "The finite labeled graph subtype fixes the edge count and an existential graph property. Its quotient forgets vertex labels and counts each ordinary isomorphism class once. The list position increases with the order until it reaches the final entry.",
+      "definitions": "Finite simple graphs are represented on the finite vertex set of the given order. An eligible graph has a self-inverse automorphism that pairs each moved vertex with a neighbor and whose fixed vertices form a clique.",
+      "hypotheses": "The vertex and edge numbers are nonnegative. The condition that the complete graph has eight more edges determines the edge number uniquely and is feasible exactly at orders at least five.",
+      "reviewer": "site-review-ltqlHrfLBBxDkGl4TWGScMmL7IMv4gSwbtPM3MPkDZ8",
+      "scope": "The registration answers the eight-edge-deficit family of the original request for further counts. The original table gives the first seven values at that deficit, and the cited Trureturing theorem gives all admissible values.",
+      "source_statement": "The frozen manuscript asks for exact counts for every nonnegative pair at edge deficit eight, a family of values requested by Problem Eight Point One of the first arXiv version."
+    },
+    "dependencies": "The target uses Mathlib graph isomorphisms, fixed-point cliques, natural-number binomial coefficients and quotient cardinality. The cited proof uses the pinned Trureturing census and transfers the fixed-point condition and the ordinary graph-isomorphism quotient.",
+    "domains": "The orders and edge counts are natural numbers. Simple graphs have finite vertex type and are permitted to be disconnected. A witness is an automorphism of the given underlying graph.",
+    "nonvacuity": "At order five the restriction permits two edges, and two disjoint edges together with an isolated vertex admit the involution swapping the ends of each edge and fixing the isolated vertex.",
+    "preparer": "site-publication-b118ae2b9fa211ed03551f7b40475c91e90ed4f6",
+    "reviewer": "site-review-ltqlHrfLBBxDkGl4TWGScMmL7IMv4gSwbtPM3MPkDZ8",
+    "source_sha256": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543",
+    "target_digest": "69acdc039b794a82077ee7b0efbabdf154e2e83dba03bea95d2275c970700ceb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan Dominique Andres",
+      "Igor Režan"
+    ],
+    "locator": "arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to graphs with eight fewer edges than a complete graph of the same order. Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).",
+    "path": "README.md",
+    "prior_credit": "Andres and Režan give the seven counts at edge deficit eight through order eleven in Table Two. The Trureturing contributors prove the exact count at every admissible order in the linked formal theorem.",
+    "revision": "b118ae2b9fa211ed03551f7b40475c91e90ed4f6",
+    "sha256": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543"
+  },
+  "source_digest": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543",
+  "sources": {
+    "README.md": {
+      "sha256": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\n/-- A self-inverse automorphism matches each moved vertex to a neighbor\nand has a clique as its fixed-point set. -/\ndef AndresRezanDeficitEight.AdmitsStrictlyMatched {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ σ : G ≃g G, Function.Involutive σ ∧\n    (∀ v, σ v ≠ v → G.Adj v (σ v)) ∧ G.IsClique {v | σ v = v}\n\n/-- Labeled representatives of the graphs counted by the paper. -/\ndef AndresRezanDeficitEight.Graphs (n m : ℕ) :=\n  {G : SimpleGraph (Fin n) // Nat.card G.edgeSet = m ∧\n    AndresRezanDeficitEight.AdmitsStrictlyMatched G}\n\n/-- The equivalence relation on representatives is ordinary graph isomorphism. -/\ndef AndresRezanDeficitEight.isoSetoid (n m : ℕ) :\n    Setoid (AndresRezanDeficitEight.Graphs n m) where\n  r G H := Nonempty (G.val ≃g H.val)\n  iseqv := ⟨fun G => ⟨SimpleGraph.Iso.refl⟩,\n    fun ⟨f⟩ => ⟨f.symm⟩, fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩\n\n/-- Andres–Režan, Problem 8.1 with eight edges missing from the complete graph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 8 ≤ n.choose 2 →\n    Nat.card (Quotient (AndresRezanDeficitEight.isoSetoid n (n.choose 2 - 8))) =\n      [1, 5, 14, 28, 45, 58, 67, 73, 76, 77, 78, 79][min n 16 - 5]?.getD 0\n",
+    "state": "preparing",
+    "target_digest": "69acdc039b794a82077ee7b0efbabdf154e2e83dba03bea95d2275c970700ceb"
+  },
+  "target_id": "proposition"
+}

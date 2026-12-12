@@ -24,6 +24,30 @@
           "value": "精确计数将表中这一边亏损下的七个值推广到所有允许的阶数，并确定计数从 16 阶起恒为 79。"
         }
       },
+      "review": {
+        "boundary_cases": "An order of at most four leaves fewer than eight edges in a complete graph. Order five is the first allowed order and uses list index zero. Order fifteen uses index ten and all orders at least sixteen use index eleven.",
+        "correspondence": {
+          "conclusion": "The ordinary graph-isomorphism quotient has the eleven listed cardinalities at orders five through fifteen and has cardinality seventy-nine at every order at least sixteen.",
+          "correspondence": "The finite labeled graph subtype fixes the edge count and an existential graph property. Its quotient forgets vertex labels and counts each ordinary isomorphism class once. The list position increases with the order until it reaches the final entry.",
+          "definitions": "Finite simple graphs are represented on the finite vertex set of the given order. An eligible graph has a self-inverse automorphism that pairs each moved vertex with a neighbor and whose fixed vertices form a clique.",
+          "hypotheses": "The vertex and edge numbers are nonnegative. The condition that the complete graph has eight more edges determines the edge number uniquely and is feasible exactly at orders at least five.",
+          "reviewer": "site-review-ltqlHrfLBBxDkGl4TWGScMmL7IMv4gSwbtPM3MPkDZ8",
+          "scope": "The registration answers the eight-edge-deficit family of the original request for further counts. The original table gives the first seven values at that deficit, and the cited Trureturing theorem gives all admissible values.",
+          "source_statement": "The frozen manuscript asks for exact counts for every nonnegative pair at edge deficit eight, a family of values requested by Problem Eight Point One of the first arXiv version."
+        },
+        "dependencies": "The target uses Mathlib graph isomorphisms, fixed-point cliques, natural-number binomial coefficients and quotient cardinality. The cited proof uses the pinned Trureturing census and transfers the fixed-point condition and the ordinary graph-isomorphism quotient.",
+        "domains": "The orders and edge counts are natural numbers. Simple graphs have finite vertex type and are permitted to be disconnected. A witness is an automorphism of the given underlying graph.",
+        "evidence": {
+          "audit_sha256": "2bf4ced8a193d332992868363770d071f2ff1b6a282b90db645a5e232b3d5861",
+          "owner_pull_request": 2,
+          "proposal_sha256": "092a7070225a92baab7abe6cbe93f4a16f8d92a6d2006b424700c0fb9a02723d"
+        },
+        "nonvacuity": "At order five the restriction permits two edges, and two disjoint edges together with an isolated vertex admit the involution swapping the ends of each edge and fixing the isolated vertex.",
+        "preparer": "site-publication-b118ae2b9fa211ed03551f7b40475c91e90ed4f6",
+        "reviewer": "site-review-ltqlHrfLBBxDkGl4TWGScMmL7IMv4gSwbtPM3MPkDZ8",
+        "source_sha256": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543",
+        "target_digest": "69acdc039b794a82077ee7b0efbabdf154e2e83dba03bea95d2275c970700ceb"
+      },
       "source": {
         "authors": [
           "Stephan Dominique Andres",
@@ -35,7 +59,7 @@
         "revision": "b118ae2b9fa211ed03551f7b40475c91e90ed4f6",
         "sha256": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69acdc039b794a82077ee7b0efbabdf154e2e83dba03bea95d2275c970700ceb"
     }
   }
