@@ -29,11 +29,11 @@
           "Stephan Dominique Andres",
           "Igor Režan"
         ],
-        "locator": "arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to m + 8 = binom(n, 2). Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).",
+        "locator": "arXiv:2611.06703v1, §8, Problem 8.1 (printed p. 20), restricted to graphs with eight fewer edges than a complete graph of the same order. Definitions in §1 (pp. 1–2) and existing values in Table 2 (p. 9).",
         "path": "README.md",
-        "prior_credit": "Andres and Režan give the seven counts at edge deficit eight through order 11 in Table 2. The TrureTuring contributors prove the count for every admissible order in AndresRezan.ConnectedCensus.paper_deficit_eight.",
-        "revision": "2fd4c5a89e8f1aecfa47c0fe9ddb200e61eea771",
-        "sha256": "2fcda3977508bbe39529e6af64e1a0411acba0f579f3850e48ecf7c7718073c7"
+        "prior_credit": "Andres and Režan give the seven counts at edge deficit eight through order eleven in Table Two. The Trureturing contributors prove the exact count at every admissible order in the linked formal theorem.",
+        "revision": "b118ae2b9fa211ed03551f7b40475c91e90ed4f6",
+        "sha256": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543"
       },
       "state": "preparing",
       "target_digest": "69acdc039b794a82077ee7b0efbabdf154e2e83dba03bea95d2275c970700ceb"
