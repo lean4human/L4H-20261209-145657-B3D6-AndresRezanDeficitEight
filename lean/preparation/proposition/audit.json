@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton fixed-point sets satisfy the clique condition. The identity is allowed and qualifies on a complete graph.",
+      "clause": "strict-matching",
+      "conclusion": "The predicate holds exactly when the underlying graph admits a strictly matched involution as defined in the paper.",
+      "definitions": "A graph isomorphism from a graph to itself preserves adjacency and is bijective. A clique on the fixed-point set makes every distinct pair of fixed vertices adjacent.",
+      "dependencies": "Mathlib supplies graph automorphisms and cliques. In the pinned theorem the clique is expressed by the equivalent implication about two distinct fixed vertices.",
+      "hypotheses": "A single witness satisfies involutivity, moved-vertex adjacency and the fixed-point clique condition simultaneously.",
+      "nonvacuity": "Swapping the endpoints of each of two disjoint edges and fixing an isolated vertex gives an eligible graph on five vertices.",
+      "quantifiers": "There exists one automorphism of the given graph. Its square acts as the identity on every vertex, and the adjacency requirement tests each moved vertex.",
+      "scope_and_credit": "This counting paper states the definition in Section One and credits Andres, Huggan, Mc Inerney and Nowakowski with introducing the graph property in their 2019 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected graphs and isolated vertices are allowed. The vertex set counts all vertices, including isolated ones.",
+      "clause": "counted-graphs",
+      "conclusion": "Every eligible graph can be labeled on that finite type. The subtype stores the graph with a property certifying eligibility.",
+      "definitions": "Graphs on the finite type of the given order are labeled representatives. The subtype requires the cardinality of the edge set to equal the specified edge number.",
+      "dependencies": "The graph edge set and its natural cardinality express the number of unordered edges. Strict matching is the previously defined property.",
+      "hypotheses": "The graph is finite and simple by its vertex type and the graph structure. Membership requires both the exact edge count and the strict-matching predicate.",
+      "nonvacuity": "Two disjoint edges and an isolated vertex supply a member at order five and edge count two, the first admissible pair.",
+      "quantifiers": "Each natural vertex and edge count specifies a collection of graphs, and each graph in it must admit at least one witness.",
+      "scope_and_credit": "The paper defines the two-parameter count immediately before Problems One Point One through One Point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity, inverse and composition of graph isomorphisms give reflexivity, symmetry and transitivity on all eligible representatives.",
+      "clause": "ordinary-isomorphism",
+      "conclusion": "One equivalence class is counted per graph up to isomorphism, even when a graph has multiple qualifying involutions.",
+      "definitions": "The quotient identifies underlying graphs by graph isomorphism. The chosen involution does not enter the isomorphism relation.",
+      "dependencies": "The representative setoid uses the existence of a Mathlib graph isomorphism. Its relation is identical to the relation in the pinned upstream setoid.",
+      "hypotheses": "Both representatives already have the specified vertex and edge numbers and admit a strictly matched involution by membership in the subtype.",
+      "nonvacuity": "Different vertex labelings of the eligible graph at order five become members of one equivalence class.",
+      "quantifiers": "For every pair of eligible representatives, the relation holds precisely when an ordinary graph isomorphism exists between them.",
+      "scope_and_credit": "Ordinary graph isomorphism is specified in Sections One and Two of the original paper. The formal citation uses the same relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order four the largest edge count is six and the premise fails. At order five the complete edge count is ten and the required edge count is two.",
+      "clause": "edge-deficit",
+      "conclusion": "Each feasible order maps to its unique edge number at deficit eight, and every manuscript pair satisfying the edge equation arises in this way.",
+      "definitions": "The binomial coefficient counts the unordered pairs of distinct vertices of a complete graph. Subtracting eight gives the required edge number.",
+      "dependencies": "The target uses natural binomial coefficients and natural subtraction under a lower-bound hypothesis. No subtraction case outside that hypothesis supplies a conclusion.",
+      "hypotheses": "Eight must be at most the complete edge count. This guard makes natural subtraction agree with solving the original edge equation.",
+      "nonvacuity": "Every order at least five admits a nonnegative edge parameter. The first pair occurs among the actual graph classes tabulated by the authors.",
+      "quantifiers": "The manuscript ranges over every feasible pair of nonnegative integers. The Lean universal quantifier ranges over all orders because each feasible order determines exactly one edge count.",
+      "scope_and_credit": "The archive selects deficit eight as a family of pairs for the original request for further counts in Problem Eight Point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order five selects index zero and order fifteen selects index ten. The next order selects the final entry reserved for stabilization.",
+      "clause": "finite-counts",
+      "conclusion": "The first eleven list entries are exactly the claimed cardinalities, starting at one for order five and ending at seventy-eight for order fifteen.",
+      "definitions": "For those orders the list index equals the order minus five. The values appear in the same order in the manuscript and the Lean list.",
+      "dependencies": "The finite evaluation uses an in-range list lookup. The pinned theorem has the identical list and index on the corresponding quotient.",
+      "hypotheses": "The deficit premise is satisfied throughout the stated finite range. The counted objects retain both graph eligibility conditions and the ordinary isomorphism quotient.",
+      "nonvacuity": "All eleven orders meet the premise. The seven cases at orders five through eleven are present in the original Table Two.",
+      "quantifiers": "The exact count is asserted at each of the eleven orders from five through fifteen, with the matching edge count determined by the deficit.",
+      "scope_and_credit": "Andres and Režan give the first seven values. The four further finite entries, at orders twelve through fifteen, are covered by the Trureturing theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order fifteen still selects seventy-eight. Order sixteen selects seventy-nine, and the same index is used at every later order.",
+      "clause": "eventual-count",
+      "conclusion": "The twelfth entry is seventy-nine, so the graph-isomorphism quotient is asserted to have that exact cardinality throughout the tail.",
+      "definitions": "At these orders the minimum of the order and sixteen is sixteen. Subtracting five selects the twelfth list entry.",
+      "dependencies": "The lookup index is in range throughout the tail and the fallback zero is never used. The fixed theorem has the same stabilization threshold.",
+      "hypotheses": "All orders in this tail meet the complete-edge lower bound, and their edge count is always eight below the complete count.",
+      "nonvacuity": "The boundary order and arbitrarily large subsequent orders satisfy the premise, so this conclusion covers an infinite family of edge-count pairs.",
+      "quantifiers": "The manuscript claims the same exact value at every order of at least sixteen, including the boundary order and all larger orders.",
+      "scope_and_credit": "The infinite tail is established by the pinned Trureturing theorem. The paper asks for further values and supplies the small-order table.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "092a7070225a92baab7abe6cbe93f4a16f8d92a6d2006b424700c0fb9a02723d",
+  "repository": "lean4human/L4H-20261209-145657-B3D6-AndresRezanDeficitEight",
+  "reviewer_operation": "site-review-ltqlHrfLBBxDkGl4TWGScMmL7IMv4gSwbtPM3MPkDZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript fixes the eight-edge-deficit family within the original request for further values. The six clauses account for the automorphism and clique definition, the vertex and edge carrier, ordinary graph isomorphism, the feasible parameter range, the eleven finite counts, and the infinite tail. The Lean list and its in-range index encode the complete asserted count for that family. The paper and the fixed formal theorem account for the values at the respective scopes.",
+  "source_digest": "745be03c5909c6a06811869665dddac9828f786b4c40f640cca2b949b998b543",
+  "target_id": "proposition"
+}
